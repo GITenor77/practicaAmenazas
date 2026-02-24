@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Práctica: Modelado de Amenazas</title>
+    <style>
+        /* --- Estilos Generales y Paleta de Colores Tranquila --- */
+        :root {
+            --bg-main: #f4f7f6;
+            --bg-container: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #546e7a;
+            --accent-color: #3498db; /* Azul tranquilo */
+            --accent-dark: #2980b9;
+            --border-color: #eceff1;
+            --table-header-bg: #e3f2fd;
+            --risk-high: #e74c3c;
+            --risk-medium: #f39c12;
+            --risk-low: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-container);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h1, h2, h3 {
+            color: var(--accent-dark);
+        }
+
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 10px;
+            background-color: #f9fbfc;
+        }
+
+        /* --- Sección de Datos del Alumno --- */
+        .student-data-box {
+            background-color: #eef6fc;
+            border: 1px solid #dceefb;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .student-data-box div {
+            flex: 1 1 30%;
+            min-width: 200px;
+            margin: 5px 0;
+        }
+
+        .student-data-box label {
+            font-weight: bold;
+            color: var(--accent-dark);
+            display: block;
+        }
+
+        .data-field {
+            border-bottom: 1px dashed var(--text-secondary);
+            color: var(--text-secondary);
+            padding: 2px 0;
+        }
+
+        /* --- Índice --- */
+        .index-box {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .index-box ol {
+            padding-left: 25px;
+        }
+
+        .index-box li {
+            margin-bottom: 10px;
+        }
+
+        .index-box a {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .index-box a:hover {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        /* --- Tablas --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfdfd;
+        }
+
+        /* --- Estilos específicos para DREAD --- */
+        .dread-score {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .score-high { color: var(--risk-high); }
+        .score-med { color: var(--risk-medium); }
+        .score-low { color: var(--risk-low); }
+
+        /* --- Placeholders de Imágenes --- */
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: #eceff1;
+            border: 2px dashed #cfd8dc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        /* --- Secciones de STRIDE --- */
+        .stride-section-header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px;
+            border-radius: 4px 4px 0 0;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Informe de Práctica de Modelado de Amenazas</h1>
+        <div class="student-data-box">
+            <div>
+                <label>Nombre del Alumno:</label>
+                <div class="data-field">Guillermo Isaí Salazar Tenorio</div>
+            </div>
+            <div>
+                <label>Materia/Curso:</label>
+                <div class="data-field">Seguridad en el Desarrollo de Aplicaciones</div>
+            </div>
+            <div>
+                <label>Fecha de Entrega:</label>
+                <div class="data-field">24/02/2026</div>
+            </div>
+            <div>
+                <label>Profesor:</label>
+                <div class="data-field">Guillermo Mendoza Hernández</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="index-box">
+        <h2>Índice de Contenidos</h2>
+        <ol>
+            <li><a href="#intro">Introducción al Modelado de Amenazas</a></li>
+            <li><a href="#metodologias">Estudio de Metodologías Existentes</a></li>
+            <li><a href="#desarrollo">Desarrollo de la Práctica y DFD</a></li>
+            <li><a href="#stride-tablas">Tablas de Amenazas STRIDE (Identificación y Mitigación)</a></li>
+            <li><a href="#dread-tablas">Tablas de Evaluación DREAD (Calificación de Riesgo)</a></li>
+            <li><a href="#conclusiones">Conclusiones</a></li>
+        </ol>
+    </section>
+
+    <section id="intro">
+        <h2>1. Introducción al Modelado de Amenazas</h2>
+        <p>El modelado de amenazas es un proceso estructurado y sistemático utilizado en la fase de diseño del desarrollo de software seguro. Su objetivo principal es identificar, enumerar y priorizar las posibles amenazas y vulnerabilidades de seguridad que podrían afectar a una aplicación o sistema. A diferencia de las pruebas de penetración que son reactivas, el modelado de amenazas es proactivo, permitiendo a los arquitectos y desarrolladores "pensar como un atacante" para construir defensas desde la base, reduciendo costos y riesgos a largo plazo.</p>
+    </section>
+
+    <section id="metodologias">
+        <h2>2. Estudio de Metodologías Existentes</h2>
+        <p>Existen diversos marcos de trabajo para realizar modelado de amenazas, cada uno con enfoques distintos según el objetivo (centrado en el software, en el atacante o en los activos):</p>
+        <ul>
+            <li><strong>STRIDE (Microsoft):</strong> La metodología más utilizada para desarrolladores. Se centra en clasificar amenazas en seis categorías: Spoofing (Suplantación), Tampering (Manipulación), Repudiation (Repudio), Information Disclosure (Revelación de Información), Denial of Service (Denegación de Servicio) y Elevation of Privilege (Elevación de Privilegios).</li>
+            <li><strong>PASTA (Process for Attack Simulation and Threat Analysis):</strong> Un enfoque centrado en el riesgo y en el negocio, que consta de siete etapas y busca alinear las amenazas técnicas con el impacto empresarial.</li>
+            <li><strong>VAST (Visual, Agile, and Simple Threat modeling):</strong> Diseñado para integrarse en flujos de trabajo ágiles y DevSecOps, centrándose en la escalabilidad y la visualización.</li>
+            <li><strong>DREAD:</strong> No es una metodología de identificación, sino un sistema de clasificación y puntuación (originalmente de Microsoft, ahora menos usado formalmente pero útil académicamente) para evaluar la severidad de una amenaza basado en Daño, Reproducibilidad, Explotabilidad, Usuarios Afectados y Descubrimiento.</li>
+        </ul>
+    </section>
+
+    <section id="desarrollo">
+        <h2>3. Desarrollo de la Práctica: Modelado con Microsoft Threat Modeling Tool</h2>
+        <p>El objetivo de esta práctica es aplicar la metodología STRIDE utilizando (o simulando el uso de) Microsoft Threat Modeling Tool (MTMT) sobre la arquitectura de una aplicación web de librería digital. Se busca analizar el flujo de datos entre el cliente, el servidor de aplicaciones y el servidor de base de datos para identificar puntos débiles en la arquitectura de tres capas y proponer mitigaciones efectivas.</p>
+        
+        <h3>Diagrama de Flujo de Datos (DFD) - Arquitectura Analizada</h3>
+        <p>El siguiente diagrama representa la arquitectura de 3 capas y los límites de confianza del sistema evaluado:</p>
+        <div class="image-placeholder">
+            <img src="diagrama.png" alt="DFD Librería" style="max-width:100%;">
+        </div>
+    </section>
+
+    <section id="stride-tablas">
+        <h2>4. Tablas con Amenazas STRIDE</h2>
+        <p>A continuación, se detallan 30 amenazas identificadas (5 por categoría) basadas en el análisis de la arquitectura de la librería digital.</p>
+
+        <h3 class="stride-section-header">S - Spoofing (Suplantación de Identidad)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>S1</td><td>Robo de token de sesión HTTP</td><td>Servidor Web / Cliente</td><td>Un atacante intercepta la cookie de sesión en una red no segura (ej. Wi-Fi público) y la usa para hacerse pasar por el usuario legítimo sin necesitar contraseña.</td><td>Forzar el uso exclusivo de HTTPS (TLS 1.3) para todo el tráfico. Marcar todas las cookies de sesión con los atributos 'Secure' y 'HttpOnly'. Implementar tiempos de expiración de sesión cortos y regenerar el ID de sesión tras el login exitoso.</td>
+            </tr>
+            <tr>
+                <td>S2</td><td>Ataque de fuerza bruta al Login</td><td>Servidor Web (Módulo de Autenticación)</td><td>Uso de herramientas automatizadas para probar miles de combinaciones de usuario/contraseña hasta adivinar credenciales válidas de un cliente o administrador.</td><td>Implementar bloqueo temporal de cuenta o dirección IP tras 'N' intentos fallidos (Rate Limiting). Utilizar CAPTCHA progresivo para distinguir bots de humanos. Exigir políticas de contraseñas robustas.</td>
+            </tr>
+            <tr>
+                <td>S3</td><td>Suplantación de la Base de Datos</td><td>Servidor de Aplicaciones</td><td>Un atacante en la red interna redirige el tráfico del servidor web hacia un servidor de base de datos falso para robar credenciales de conexión o inyectar datos falsos.</td><td>Configurar el servidor de aplicaciones para validar el certificado digital del servidor de base de datos (autenticación mutua TLS si es posible). Utilizar direcciones IP fijas y seguras en la configuración de conexión, no nombres DNS internos vulnerables.</td>
+            </tr>
+            <tr>
+                <td>S4</td><td>Falsificación de correos de la librería</td><td>Cliente (Usuario final)</td><td>Atacantes envían correos electrónicos que parecen provenir de la librería solicitando credenciales o pagos (Phishing), engañando a los usuarios.</td><td>Implementar registros SPF, DKIM y DMARC en el dominio de la librería para que los servidores de correo de los clientes puedan validar que el remitente es legítimo. Educar a los usuarios.</td>
+            </tr>
+            <tr>
+                <td>S5</td><td>Reutilización de credenciales (Credential Stuffing)</td><td>Servidor Web</td><td>Atacantes usan bases de datos de usuarios/contraseñas filtradas de otros sitios web para intentar acceder a las cuentas de la librería.</td><td>Implementar autenticación multifactor (MFA/2FA), especialmente para cuentas con privilegios o para cambios de datos sensibles, haciendo que la contraseña por sí sola no sea suficiente para acceder.</td>
+            </tr>
+        </table>
+
+        <h3 class="stride-section-header">T - Tampering (Manipulación de Datos)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>T1</td><td>Inyección SQL en Búsqueda</td><td>Servidor de Base de Datos</td><td>Un atacante inserta comandos SQL maliciosos en el campo de búsqueda de libros, logrando alterar consultas existentes para modificar o borrar datos.</td><td>Utilizar exclusivamente Consultas Preparadas (Prepared Statements) con parámetros tipados para todas las interacciones con la base de datos. Nunca concatenar cadenas de entrada del usuario directamente en consultas SQL.</td>
+            </tr>
+            <tr>
+                <td>T2</td><td>Manipulación de precios en carrito</td><td>Servidor Web (Lógica de Negocio)</td><td>Un usuario intercepta la petición HTTP de compra y modifica los parámetros ocultos del formulario para cambiar el precio del libro a un valor inferior (ej. 0.01$) antes de pagar.</td><td>Nunca confiar en los datos de precios enviados por el cliente. La aplicación debe recalcular siempre el total a pagar en el servidor consultando los precios reales desde la base de datos antes de procesar el pago.</td>
+            </tr>
+            <tr>
+                <td>T3</td><td>Alteración de archivos estáticos (Defacement)</td><td>Servidor Web (Sistema de Archivos)</td><td>Un atacante gana acceso al servidor y modifica los archivos HTML/JS/CSS de la librería para mostrar contenido ofensivo o redirigir a sitios de malware.</td><td>Implementar controles de integridad de archivos (FIM) que alerten sobre cambios no autorizados. Ejecutar el servicio web con el principio de mínimo privilegio, con permisos de solo lectura sobre los directorios de contenido estático.</td>
+            </tr>
+            <tr>
+                <td>T4</td><td>Cross-Site Scripting (XSS) Reflejado</td><td>Cliente / Navegador</td><td>La aplicación devuelve datos enviados por el usuario (ej. en parámetros URL) sin sanearlos, permitiendo a un atacante ejecutar scripts maliciosos en el navegador de otras víctimas.</td><td>Codificar (Output Encoding) todos los datos provenientes del usuario antes de renderizarlos en el HTML (ej. convertir `<` a `&lt;`). Implementar una Política de Seguridad de Contenido (CSP) estricta en las cabeceras HTTP.</td>
+            </tr>
+            <tr>
+                <td>T5</td><td>Modificación de Logs de Auditoría</td><td>Servidor Web / Sistema de Logs</td><td>Un atacante interno (ej. un operador malicioso) borra o modifica los registros de actividad para ocultar sus acciones fraudulentas en el sistema.</td><td>Enviar los logs en tiempo real a un servidor syslog remoto y seguro, separado de la aplicación principal. Utilizar firmas digitales o tecnología tipo WORM (Write Once, Read Many) para asegurar la inmutabilidad de los registros.</td>
+            </tr>
+        </table>
+
+        <h3 class="stride-section-header">R - Repudiation (Repudio)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>R1</td><td>Cliente niega haber realizado una compra</td><td>Servidor Web / Lógica de Negocio</td><td>Un usuario compra un libro digital y luego solicita un reembolso alegando que él no realizó la transacción, y el sistema no tiene pruebas suficientes para demostrar lo contrario.</td><td>Implementar un registro de auditoría transaccional completo que almacene: ID de usuario, fecha/hora precisa (timestamp), dirección IP de origen, detalles del producto y un identificador único de transacción de la pasarela de pago.</td>
+            </tr>
+            <tr>
+                <td>R2</td><td>Falta de recibo de compra verificable</td><td>Servidor Web / Servicio de Correo</td><td>La aplicación no envía confirmaciones de compra o estas son fácilmente falsificables, permitiendo a la librería negar haber vendido el producto o al cliente negar haberlo recibido.</td><td>Enviar correos electrónicos de confirmación de compra firmados digitalmente (S/MIME) que sirvan como comprobante técnico y legal de la transacción realizada, asegurando la autenticidad e integridad del recibo.</td>
+            </tr>
+            <tr>
+                <td>R3</td><td>Administrador niega cambio de configuración</td><td>Servidor de Base de Datos / Logs</td><td>Un administrador cambia un parámetro crítico del sistema y causa una falla, luego niega haberlo hecho. El sistema usa una cuenta genérica "admin" para todos los operadores.</td><td>Eliminar cuentas genéricas. Cada operador debe tener un usuario único y nominal. Todas las acciones administrativas deben quedar registradas en el log asociadas inequívocamente a la identidad del operador que las ejecutó.</td>
+            </tr>
+            <tr>
+                <td>R4</td><td>No hay registro de descargas de libros</td><td>Servidor Web (Módulo de Descarga)</td><td>Un usuario descarga un libro y luego reclama que el enlace no funcionó. La librería no puede probar que el archivo fue entregado exitosamente.</td><td>El sistema debe registrar cada evento de descarga exitosa, vinculando el ID del usuario, el libro descargado, la IP y la fecha. Es recomendable usar tokens de descarga de un solo uso que expiren tras su utilización.</td>
+            </tr>
+            <tr>
+                <td>R5</td><td>Fallo en registro de errores críticos</td><td>Servidor Web</td><td>Ocurre un error grave durante una transacción de pago y el sistema falla silenciosamente sin registrar el evento, perdiéndose el rastro de qué pasó con el dinero o el pedido.</td><td>Implementar un manejo de excepciones robusto. Asegurar que cualquier fallo en puntos críticos del negocio genere un registro de error detallado en los logs del sistema y, si es necesario, una alerta al equipo de operaciones.</td>
+            </tr>
+        </table>
+
+        <h3 class="stride-section-header">I - Information Disclosure (Revelación de Información)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>I1</td><td>Exposición de datos de clientes en BD</td><td>Servidor de Base de Datos</td><td>Si un atacante logra acceso de lectura a la base de datos (ej. vía inyección SQL o backup robado), obtiene nombres, direcciones y datos personales de todos los clientes en texto plano.</td><td>Cifrar las columnas con datos sensibles (PII) en reposo dentro de la base de datos utilizando algoritmos robustos (AES-256). Las contraseñas deben almacenarse siempre como hashes con sal (ej. bcrypt o Argon2), nunca en texto claro ni cifradas reversiblemente.</td>
+            </tr>
+            <tr>
+                <td>I2</td><td>Sniffing de tráfico HTTP</td><td>Red de Comunicación (Internet/Intranet)</td><td>Un atacante en la misma red que el usuario o en un punto intermedio intercepta el tráfico de red y lee los datos de formularios, credenciales y el contenido de los libros en tránsito.</td><td>Implementar TLS (Transport Layer Security) en todas las comunicaciones: HTTPS entre el cliente y el servidor web, y conexiones cifradas entre el servidor web y el servidor de base de datos. Habilitar HSTS (HTTP Strict Transport Security).</td>
+            </tr>
+            <tr>
+                <td>I3</td><td>Filtración de mensajes de error detallados</td><td>Servidor Web</td><td>La aplicación, al fallar, muestra al usuario mensajes de error técnicos (stack traces, errores de SQL) que revelan la estructura interna del sistema, rutas de archivos y versiones de software.</td><td>Configurar el servidor web y la aplicación para capturar errores genéricamente. Mostrar a los usuarios páginas de error amigables y genéricas (ej. "Error 500 - Algo salió mal") mientras los detalles técnicos se guardan de forma segura en logs internos solo accesibles a administradores.</td>
+            </tr>
+            <tr>
+                <td>I4</td><td>Acceso a archivos mediante Path Traversal</td><td>Servidor Web</td><td>Un atacante manipula parámetros de URL (ej. `?file=../../etc/passwd`) para acceder a archivos fuera del directorio raíz web, leyendo configuraciones del servidor o código fuente.</td><td>Validar y sanear estrictamente cualquier entrada de usuario que se use para construir rutas de archivos. Utilizar listas blancas de archivos permitidos y asegurar que la aplicación corra en un entorno restringido (chroot jail) sin acceso a directorios del sistema.</td>
+            </tr>
+            <tr>
+                <td>I5</td><td>Datos sensibles en URLs (GET parameters)</td><td>Cliente / Navegador / Logs Intermedios</td><td>La aplicación pasa datos sensibles como tokens o información personal en la URL (método GET), quedando expuestos en el historial del navegador, logs de proxies y cabeceras 'Referer'.</td><td>Utilizar siempre el método POST para enviar datos sensibles en formularios. Asegurarse de que los tokens de sesión o datos privados nunca se transmitan como parte de la cadena de consulta (Query String) de la URL.</td>
+            </tr>
+        </table>
+
+        <h3 class="stride-section-header">D - Denial of Service (Denegación de Servicio)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>D1</td><td>Inundación de peticiones HTTP (DDoS)</td><td>Servidor Web</td><td>Un botnet envía millones de peticiones HTTP a la página principal de la librería, saturando el ancho de banda y la capacidad de procesamiento del servidor, dejándolo inaccesible para usuarios reales.</td><td>Implementar un servicio de mitigación de DDoS basado en la nube (ej. Cloudflare, AWS Shield) y un Cortafuegos de Aplicaciones Web (WAF) para filtrar tráfico malicioso y absorber picos volumétricos antes de que lleguen al servidor de origen.</td>
+            </tr>
+            <tr>
+                <td>D2</td><td>Agotamiento de conexiones a la BD</td><td>Servidor de Base de Datos</td><td>Un atacante realiza muchas peticiones simultáneas que requieren consultas complejas a la BD. Si el servidor web abre una nueva conexión por cada petición sin control, agota el pool de conexiones de la base de datos.</td><td>Utilizar un Pool de Conexiones (Connection Pooling) en el servidor de aplicaciones para reutilizar un número limitado de conexiones a la BD. Configurar límites máximos de conexiones y timeouts agresivos para liberar recursos no utilizados.</td>
+            </tr>
+            <tr>
+                <td>D3</td><td>Consultas SQL costosas y lentas</td><td>Servidor de Base de Datos</td><td>Un atacante abusa de una función de búsqueda u ordenamiento mal optimizada para obligar a la base de datos a realizar escaneos completos de tablas grandes, consumiendo toda la CPU y memoria.</td><td>Optimizar el esquema de base de datos y las consultas utilizando índices adecuados. Implementar paginación obligatoria en los resultados de búsqueda. Establecer tiempos de espera (timeouts) de ejecución estrictos para las consultas SQL en la aplicación.</td>
+            </tr>
+            <tr>
+                <td>D4</td><td>Bloqueo malicioso de cuentas de usuarios</td><td>Servidor Web (Módulo de Login)</td><td>Un atacante conoce los nombres de usuario de víctimas y adrede introduce contraseñas incorrectas repetidamente para activar la política de bloqueo de cuenta, impidiendo el acceso a los usuarios legítimos.</td><td>En lugar de bloquear la cuenta totalmente, implementar "soft locking" (retrasos incrementales en el login) o requerir un segundo factor de autenticación o CAPTCHA tras varios intentos fallidos, dificultando la automatización sin denegar el servicio al usuario real.</td>
+            </tr>
+            <tr>
+                <td>D5</td><td>Saturación del disco por logs</td><td>Servidor Web / Servidor BD</td><td>Si no se controlan, los archivos de registro (logs) pueden crecer indefinidamente hasta llenar el disco duro del servidor, provocando que el sistema operativo o la aplicación fallen y dejen de responder.</td><td>Implementar rotación de logs automática (ej. usando logrotate) basada en tamaño o fecha. Comprimir logs antiguos y moverlos a un almacenamiento de archivo secundario o eliminarlos según la política de retención de datos. Monitorear el espacio en disco.</td>
+            </tr>
+        </table>
+
+        <h3 class="stride-section-header">E - Elevation of Privilege (Elevación de Privilegios)</h3>
+        <table>
+            <tr>
+                <th>ID</th><th>Amenaza</th><th>Componente Afectado</th><th>Descripción</th><th>Mitigación (Salvaguarda)</th>
+            </tr>
+            <tr>
+                <td>E1</td><td>Manipulación de parámetros para ser admin</td><td>Servidor Web / Lógica de Autorización</td><td>La aplicación confía en un parámetro inseguro enviado por el cliente (ej. una cookie `role=user` o un campo oculto) para determinar el nivel de acceso. Un usuario lo cambia a `role=admin`.</td><td>Nunca confiar en el cliente para la autorización. El rol y los permisos del usuario deben almacenarse en la sesión del lado del servidor (o en la BD) y verificarse contra el token de sesión en cada petición que requiera privilegios.</td>
+            </tr>
+            <tr>
+                <td>E2</td><td>Acceso directo a URLs administrativas (Insecure Direct Object Reference)</td><td>Servidor Web</td><td>Un usuario normal adivina la URL del panel de administración (ej. `/admin/dashboard`) y accede directamente porque la aplicación solo oculta el enlace pero no valida los permisos al acceder a la URL.</td><td>Implementar controles de acceso robustos en el servidor para todas las rutas y funciones. Verificar en cada petición que el usuario autenticado posee el rol o permiso necesario para acceder al recurso solicitado, independientemente de si conoce la URL.</td>
+            </tr>
+            <tr>
+                <td>E3</td><td>Inyección de Comandos del SO</td><td>Servidor Web</td><td>La aplicación toma entrada del usuario (ej. un nombre de archivo para procesar) y la usa inseguramente en una llamada al sistema operativo, permitiendo ejecutar comandos arbitrarios con los permisos del servidor web.</td><td>Evitar el uso de funciones que ejecuten comandos del sistema shell (ej. `exec()`, `system()`) con datos de usuario. Si es imprescindible, usar APIs que no interpreten caracteres especiales de shell y validar la entrada con listas blancas estrictas de valores permitidos.</td>
+            </tr>
+            <tr>
+                <td>E4</td><td>Vulnerabilidad conocida no parcheada</td><td>Servidor Web / Servidor BD</td><td>El software del servidor web (ej. Apache, Nginx) o de la base de datos está desactualizado y tiene una vulnerabilidad pública conocida que permite a un atacante remoto ejecutar código y ganar control del servidor.</td><td>Mantener un proceso riguroso y continuo de gestión de parches. Actualizar regularmente el sistema operativo, servidores web, bases de datos y todas las librerías y frameworks de terceros utilizados en la aplicación para cerrar brechas de seguridad conocidas.</td>
+            </tr>
+            <tr>
+                <td>E5</td><td>Abuso de privilegios de la cuenta de servicio de BD</td><td>Servidor de Base de Datos</td><td>La aplicación web se conecta a la base de datos usando un usuario "root" o DBA con permisos totales. Si la aplicación web es comprometida, el atacante obtiene control total sobre toda la estructura de la base de datos.</td><td>Aplicar el Principio de Mínimo Privilegio. Crear una cuenta de servicio específica para la aplicación web que solo tenga los permisos estrictamente necesarios (ej. SELECT, INSERT, UPDATE) solo en las tablas que requiere, y denegar permisos administrativos (DROP, GRANT, etc.).</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="dread-tablas">
+        <h2>5. Evaluación de Riesgo DREAD</h2>
+        <p>Evaluación cuantitativa (escala 1: Bajo a 5: Alto) de las 30 amenazas identificadas anteriormente. El promedio ayuda a priorizar qué vulnerabilidades deben ser mitigadas primero.</p>
+        <p><strong>Escala:</strong> 1 (Mínimo) - 5 (Crítico). Los promedios altos (≥ 3.5) se marcan en <span class="score-high">rojo</span>, medios (2.5 - 3.4) en <span class="score-med">naranja</span>, y bajos (< 2.5) en <span class="score-low">verde</span>.</p>
+
+        <h3>Calificación S - Spoofing</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>S1</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">3</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>S2</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score score-high">4.4</td></tr>
+            <tr><td>S3</td><td class="dread-score">5</td><td class="dread-score">2</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">2</td><td class="dread-score score-med">3.4</td></tr>
+            <tr><td>S4</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score score-high">4.6</td></tr>
+            <tr><td>S5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score score-high">4.6</td></tr>
+        </table>
+
+        <h3>Calificación T - Tampering</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>T1</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-high">4.6</td></tr>
+            <tr><td>T2</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">2</td><td class="dread-score">3</td><td class="dread-score score-high">3.6</td></tr>
+            <tr><td>T3</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-med">3.6</td></tr>
+            <tr><td>T4</td><td class="dread-score">3</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score score-high">3.8</td></tr>
+            <tr><td>T5</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score">2</td><td class="dread-score">5</td><td class="dread-score">1</td><td class="dread-score score-med">3.2</td></tr>
+        </table>
+
+        <h3>Calificación R - Repudiation</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>R1</td><td class="dread-score">3</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">2</td><td class="dread-score">5</td><td class="dread-score score-high">3.8</td></tr>
+            <tr><td>R2</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score score-high">4.4</td></tr>
+            <tr><td>R3</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score">4</td><td class="dread-score score-high">4.2</td></tr>
+            <tr><td>R4</td><td class="dread-score">2</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>R5</td><td class="dread-score">4</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score score-med">3.2</td></tr>
+        </table>
+
+        <h3>Calificación I - Information Disclosure</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>I1</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>I2</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-high">4.6</td></tr>
+            <tr><td>I3</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">2</td><td class="dread-score">5</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>I4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score">3</td><td class="dread-score score-high">3.6</td></tr>
+            <tr><td>I5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score score-high">4.4</td></tr>
+        </table>
+
+        <h3>Calificación D - Denial of Service</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>D1</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score score-high">4.8</td></tr>
+            <tr><td>D2</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score score-high">4.2</td></tr>
+            <tr><td>D3</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-high">4.4</td></tr>
+            <tr><td>D4</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">2</td><td class="dread-score">5</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>D5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score score-high">4.4</td></tr>
+        </table>
+
+        <h3>Calificación E - Elevation of Privilege</h3>
+        <table>
+            <tr><th>ID</th><th>D (Damage)</th><th>R (Reproducibility)</th><th>E (Exploitability)</th><th>A (Affected Users)</th><th>D (Discoverability)</th><th>Promedio</th></tr>
+            <tr><td>E1</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score score-high">5.0</td></tr>
+            <tr><td>E2</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-high">4.4</td></tr>
+            <tr><td>E3</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score score-high">4.0</td></tr>
+            <tr><td>E4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score score-high">4.8</td></tr>
+            <tr><td>E5</td><td class="dread-score">5</td><td class="dread-score">5</td><td class="dread-score">3</td><td class="dread-score">5</td><td class="dread-score">4</td><td class="dread-score score-high">4.4</td></tr>
+        </table>
+    </section>
+
+    <section id="conclusiones">
+        <h2>6. Conclusiones</h2>
+        <p>La realización de esta práctica ha evidenciado la importancia crítica de integrar el modelado de amenazas en las fases tempranas del ciclo de vida de desarrollo de software (SDLC). Al analizar la arquitectura de tres capas de la librería digital mediante la metodología STRIDE, se pudieron identificar vulnerabilidades severas —como la inyección SQL (T1), la elevación de privilegios por manipulación de parámetros (E1) o la falta de cifrado en tránsito (I2)— que podrían pasar desapercibidas en revisiones de código superficiales.</p>
+        <p>La aplicación posterior del sistema de puntuación DREAD resultó fundamental para pasar de una simple lista de problemas a un plan de acción priorizado. Las amenazas con altos índices de "Daño" y "Explotabilidad", como el uso de credenciales por defecto o la falta de validación en el lado del servidor, obtuvieron los promedios más altos, indicando dónde se deben concentrar los esfuerzos de mitigación inmediatos. En conclusión, el modelado de amenazas no solo mejora la postura de seguridad del producto final, sino que también fomenta una cultura de seguridad proactiva en el equipo de desarrollo, cambiando la mentalidad de "parchar errores" a "diseñar con seguridad".</p>
+    </section>
+    <br><br><br><br>
+    <h4>Captura de Amenazas (Threat Modeling Tool)</h4>
+        <div class="image-placeholder">
+            <img src="amenazas.png" alt="Captura de Amenazas MTM" style="max-width: 100%; height: auto; display: block; margin: 30px auto; box-sizing: border-box;">
+        </div>
+</div> </body>
+</html>
